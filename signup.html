@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sign Up - Healthy Bite</title>
+<style>
+  /* Keep the same styles as your login page for consistency */
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #e8f5e8, #c8e6c9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+  .logo h1 {
+    color: #4caf50;
+    margin-bottom: 0.5rem;
+  }
+  .logo p {
+    color: #666;
+    font-size: 0.9rem;
+  }
+  .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+  }
+  input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+  .btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn:hover {
+    background: #45a049;
+  }
+  .links {
+    margin-top: 1rem;
+  }
+  .links a {
+    display: block;
+    margin: 0.5rem 0;
+    color: #4caf50;
+    text-decoration: none;
+  }
+  .links a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="logo">
+    <h1>Healthy Bite</h1>
+    <p>AI-Driven Healthy Meal Recommendations</p>
+  </div>
+  <form id="signupForm">
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required />
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+    </div>
+    <div class="form-group">
+      <label for="password">Password (min 6 chars)</label>
+      <input type="password" id="password" name="password" required minlength="6" />
+    </div>
+    <button type="submit" class="btn">Sign Up</button>
+    <div class="links">
+      <a href="index.html">Already have an account? Log In</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function getUsers() {
+    const users = localStorage.getItem('users');
+    return users ? JSON.parse(users) : [];
+  }
+
+  function saveUsers(users) {
+    localStorage.setItem('users', JSON.stringify(users));
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const password = document.getElementById('password').value;
+
+    if (!name || !email || !password) {
+      alert('Please fill in all fields.');
+      return;
+    }
+    if (password.length < 6) {
+      alert('Password must be at least 6 characters.');
+      return;
+    }
+
+    let users = getUsers();
+    if (users.find(user => user.email === email)) {
+      alert('This email is already registered.');
+      return;
+    }
+
+    users.push({ name, email, password });
+    saveUsers(users);
+    //alert('Signup successful! Please log in.');
+    window.location.href = 'index.html';
+  });
+</script>
+</body>
+</html>

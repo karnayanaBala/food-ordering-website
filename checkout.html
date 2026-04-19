@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthyBite - Checkout</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 2em;
+      background-color: #f9f9f9;
+    }
+    h1 {
+      color: #2e7d7b;
+      text-align: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+    th, td {
+      border: 1px solid #cccccc;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #2e7d7b;
+      color: white;
+    }
+    tfoot td {
+      font-weight: bold;
+      font-size: 1.1em;
+      text-align: right;
+    }
+    .confirmation {
+      margin-top: 2em;
+      padding: 1em;
+      text-align: center;
+      border: 1px solid #2e7d7b;
+      border-radius: 5px;
+      background-color: #e0f2f1;
+      color: #2e7d7b;
+      font-size: 1.2em;
+    }
+    .btn-shop-more {
+      display: block;
+      margin: 2em auto;
+      padding: 0.8em 2em;
+      background-color: #2e7d7b;
+      color: white;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      width: 200px;
+      text-decoration: none;
+    }
+    .btn-shop-more:hover {
+      background-color: #256963;
+    }
+  </style>
+</head>
+<body>
+  <h1>Your HealthyBite Order</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Quantity</th>
+        <th>Price (₹)</th>
+        <th>Subtotal (₹)</th>
+      </tr>
+    </thead>
+    <tbody id="cart-items">
+      <!-- Cart items will be dynamically inserted here -->
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Grand Total</td>
+        <td id="grand-total">₹0</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div class="confirmation">
+    Thank you for your order! Your items will be delivered soon.
+  </div>
+
+  <a href="home.html" class="btn-shop-more" id="shop-more-btn">Shop More</a>
+
+  <script>
+    // Get cart data from sessionStorage (expected to be stored during home.html cart operations)
+    const cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+
+    const cartItemsContainer = document.getElementById('cart-items');
+    const grandTotalElem = document.getElementById('grand-total');
+
+    if (cart.length === 0) {
+      cartItemsContainer.innerHTML = '<tr><td colspan="4" style="text-align:center;">Your cart is empty.</td></tr>';
+    } else {
+      let grandTotal = 0;
+      cart.forEach(item => {
+        const subtotal = item.price * item.qty;
+        grandTotal += subtotal;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.qty}</td>
+          <td>₹${item.price}</td>
+          <td>₹${subtotal}</td>
+        `;
+        cartItemsContainer.appendChild(tr);
+      });
+      grandTotalElem.textContent = '₹' + grandTotal;
+    }
+
+    // Optional: clear the cart after checkout page load (comment out if you wish)
+    // sessionStorage.removeItem('cart');
+
+    // Shop More button just navigates to home.html via href link; no extra JS needed
+  </script>
+</body>
+</html>

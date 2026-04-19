@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HealthyBite - Home</title>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+  crossorigin="anonymous"
+/>
+<link rel="stylesheet" href="style.css" />
+<style>
+  /* Modal styling */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.3);
+  }
+  .modal-content {
+    background: #fff;
+    margin: 10% auto;
+    padding: 2em;
+    border-radius: 8px;
+    width: 90%; max-width: 400px;
+    text-align: center;
+  }
+  .close-btn-cart {
+    float: right;
+    font-size: 1.7em;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn-cart">&times;</span>
+      <h2>Your Cart 🛒</h2>
+      <div id="cart-items">
+        <p id="empty-cart-message">Your cart is empty.</p>
+      </div>
+      <div class="cart-summary">
+        <p>Total: <span id="cart-total">₹0</span></p>
+        <button id="checkout-btn" class="btn btn-primary" disabled>Proceed to Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-container container">
+      <input type="checkbox" id="menu-toggle" />
+      <div class="hamburger-lines">
+        <span class="line line1"></span>
+        <span class="line line2"></span>
+        <span class="line line3"></span>
+      </div>
+      <ul class="menu-items">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#food-menu">Menu</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-icon">
+          <a href="#" id="cart-icon"><i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)</a>
+        </li>
+        <li class="nav-icon nav-right"><a href="index.html" id="login-btn"><i class="fas fa-user"></i> Signout</a></li>
+      </ul>
+      <h1 class="logo">HealthyBite</h1>
+    </div>
+  </nav>
+
+  <!-- Showcase Section -->
+  <section id="home" class="showcase-area">
+    <div class="showcase-container">
+      <h1 class="main-title">Eat Right Food</h1>
+      <p>Eat Healthy, it is good for our health.</p>
+      <a href="#food-menu" class="btn btn-primary">View Menu</a>
+    </div>
+  </section>
+
+  <section id="about">
+      <div class="about-wrapper container">
+          <div class="about-text">
+              <p class="small">About Us:</p>
+
+              <h2>Welcome to HealthyBite-</h2>
+              <h1>Your Daily Dode of Wellness</h1>
+              <p>
+                  At Healthy Bite, we believe that good health begins with smart choices — and those choices start with what you eat. We are more than just a platform about food facts; we’re your daily companion on a journey toward a healthier, happier, and more balanced life.
+                  In today’s fast-paced world, maintaining wellness can feel like a challenge. That’s why Healthy Bite is here to make nutrition simple, enjoyable, and accessible for everyone. We bring you expert-backed nutrition guidance, wholesome recipes, and scientifically proven diet tips that fit perfectly into your everyday routine.
+                  Our mission is to educate, inspire, and empower you to make better food choices that not only nourish your body but also rejuvenate your mind and soul. Whether you’re aiming for glowing skin, increased energy, weight management, or just a more mindful approach to eating — we’ve got you covered!
+                  From superfood secrets and seasonal diet plans to quick healthy snacks and meal prep ideas, Healthy Bite offers everything you need to stay motivated on your wellness journey. We decode complex nutrition trends into easy, practical, and reliable information — so that staying healthy feels effortless and fun.
+              </p>
+          </div>
+          <div class="about-img">
+              <img src="https://i.postimg.cc/mgpwzmx9/about-photo.jpg" alt="food" />
+          </div>
+      </div>
+  </section>
+  <!-- Food Menu -->
+  <section id="food-menu">
+    <h2 class="food-menu-heading">Food Menu</h2>
+
+    <h1 class="food-menu-heading"><ul>SALADS</ul></h1>
+    <div class="food-menu-container container">
+      <div class="food-menu-item">
+        <div class="food-img">
+          <img src="https://i0.wp.com/smithakalluraya.com/wp-content/uploads/2017/04/veggie-wrap.jpg?resize=720%2C987&ssl=1" alt="Veggie Salad Wrap" />
+        </div>
+        <div class="food-description">
+          <h2 class="food-titile">VEGGIE SALAD WRAP</h2>
+          <p>A delicious and convenient meal showcasing a vibrant array of ingredients...</p>
+          <p class="food-price">Price: ₹220</p>
+          <p class="food-carbs">Carbs: 39</p>
+          <p class="food-protein">Protein: 60</p>
+          <p class="food-fiber">Fiber: 5</p>
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="food-menu-item">
+        <div class="food-img">
+          <img src="https://mytastycurry.com/wp-content/uploads/2023/03/avocado-salad-recipe-copy.jpg" alt="Avocado Salad" />
+        </div>
+        <div class="food-description">
+          <h2 class="food-titile">Avocado Salad</h2>
+          <p>A vibrant, creamy, and satisfying dish rich in healthy fats, fiber, and nutrients.</p>
+          <p class="food-price">Price: ₹250</p>
+          <p class="food-carbs">Carbs: 13</p>
+          <p class="food-protein">Protein: 3</p>
+          <p class="food-fiber">Fiber: 8</p>
+          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Chickpea Veg Salad -->
+      <div class="food-menu-item">
+          <div class="food-img">
+              <img src="https://veganheaven.org/wp-content/uploads/2020/05/Chickpea-Salad-11.jpg" alt="" />
+          </div>
+          <div class="food-description">
+              <h2 class="food-titile">Chickpea Veg Salad</h2>
+              <p>A hearty and refreshing dish, often featuring cooked chickpeas mixed with chopped vegetables like tomatoes, cucumbers, onions, and peppers</p>
+              <p class="food-price">Price: ₹300</p>
+              <p class="food-carbs">Carbs: 30</p>
+              <p class="food-protein">Protein: 9</p>
+              <p class="food-fiber">Fiber: 8</p>
+              <br>
+              <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          </div>
+      </div>
+      <div class="food-menu-item">
+          <div class="food-img">
+              <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/04/sprouts-salad-recipe-500x375.jpg">
+          </div>
+          <div class="food-description">
+              <h2 class="food-titile">Sprouts & Veggie Salad</h2>
+              <p>
+             A healthy, protein-packed dish made with sprouted legumes like mung beans or chickpeas, mixed with various chopped vegetables such as onions, tomatoes, and carrots, and often flavored with lemon juice, herbs, and spices</p>
+              <p class="food-price">Price: &#8377; 280</p>
+                                    <p class="food-carbs">Carbs: &#8377;22>
+                  <p class="food-protein">Protein: &#8377;10>
+                    <p class="food-fiber">fiber: &#8377;7>
+                      <br>
+                      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          </div>
+      </div>
+      <div class="food-menu-item">
+          <div class="food-img">
+              <img src="https://aredspatula.com/wp-content/uploads/2024/11/cucumber-salad-2.jpg">
+          </div>
+          <div class="food-description">
+              <h2 class="food-titile">Egg & Cucumber Salad</h2>
+              <p>
+             A refreshing, protein-packed dish typically made with chopped hard-boiled eggs, crisp cucumber, and a creamy dressing. It can be served in a variety of ways, such as a side salad, a light lunch, or on sandwiches or crackers.</p>
+              <p class="food-price">Price: &#8377; 240</p>
+                                    <p class="food-carbs">Carbs: &#8377;6>
+                  <p class="food-protein">Protein: &#8377;13>
+                    <p class="food-fiber">fiber: &#8377;2>
+                      <br>
+                      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          </div>
+      </div>
+      <div class="food-menu-item">
+
+          <div class="food-img">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTATYq91xw7obUezRZUBOipJ1fyW7un1yelMw&s" />
+          </div>
+          <div class="food-description">
+              <h1 class="food-titile">Tofu Sesame Salad</h1>
+              <p>
+                  A flavorful, Asian-inspired dish featuring tofu prepared with sesame, served over a bed of fresh vegetables, and topped with a savory sesame dressing
+              </p>
+              <p class="food-price">Price: &#8377; 320</p>
+                                    <p class="food-carbs">Carbs: &#8377;15>
+                  <p class="food-protein">Protein: &#8377;11>
+                      <p class="food-fiber">fiber: &#8377;3>
+                      <br>
+                      <button class="btn btn-primary add-to-cart">Add to Cart</button>
+          </div>
+
+
+      </div>
+
+      <!-- Juices Category -->
+      <h1 class="food-menu-heading"><ul>JUICES & SMOOTHIES</ul></h1>
+      <div class="food-menu-container container">
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://cookwithrenu.com/wp-content/uploads/2022/06/2-Ingredients-Mango-Yogurt-Smoothie_-Featured-Image.jpg"
+                      alt="Mango Yogurt Smoothie" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Mango Yogurt Smoothie</h2>
+                  <p>A creamy, blended drink made from mango, yogurt, and a liquid like milk, which can be sweetened with honey or other ingredients.</p>
+                  <p class="food-price">Price: ₹210</p>
+                  <p class="food-carbs">Carbs: 35</p>
+                  <p class="food-protein">Protein: 9</p>
+                  <p class="food-fiber">Fiber: 2</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.proteincakery.com/wp-content/uploads/2023/11/peanut-butter-banana-protein-shake-sq.jpg"
+                      alt="Protein Smoothie" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Protein Smoothie (Milk + Banana + PB)</h2>
+                  <p>A creamy, thick, and satisfying drink known for its classic flavor and nutrient density. It is a popular and quick option for breakfast, a post-workout recovery drink, or a healthy snack.</p>
+                  <p class="food-price">Price: ₹250</p>
+                  <p class="food-carbs">Carbs: 32</p>
+                  <p class="food-protein">Protein: 14</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.simplyorganic.com/media/recipe/resized/520x520/wysiwyg/simply-organic-recipe-spiced-banana-oat-smoothie-finished-8717_-_900x900.jpg"/>
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Banana Oats Smoothie</h2>
+                  <p>
+                     A thick, creamy, and nutritious breakfast drink made by blending bananas, oats, and a liquid like milk or yogurt.
+                  </p>
+                  <p class="food-price">Price: &#8377; 280</p>
+                                        <p class="food-carbs">Carbs: &#8377;40>
+                      <p class="food-protein">Protein: &#8377;8>
+                        <p class="food-fiber">fiber: &#8377;6>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+
+
+          </div>
+
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://cookingformysoul.com/wp-content/uploads/2022/05/triple-berry-smoothie-feat-min.jpg"
+                      alt="Berry Smoothie" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Berry Smoothie</h2>
+                  <p>A blended beverage made primarily from berries, a liquid base, and often other fruits or supplements for creaminess, flavor, and nutrition.</p>
+                  <p class="food-price">Price: ₹270</p>
+                  <p class="food-carbs">Carbs: 22</p>
+                  <p class="food-protein">Protein: 5</p>
+                  <p class="food-fiber">Fiber: 5</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.makingthymeforhealth.com/wp-content/uploads/2015/11/Detox-Green-Smoothie-6_thumb.jpg"
+                      alt="Green Detox (Spinach-Apple)" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Green Detox (Spinach-Apple)</h2>
+                  <p>A healthy smoothie that blends the leafy greens of spinach with the sweetness of apples, often with other ingredients like cucumber, lemon, or chia seeds for a nutrient-rich drink.</p>
+                  <p class="food-price">Price: ?290</p>
+                  <p class="food-carbs">Carbs: 22</p>
+                  <p class="food-protein">Protein: 5</p>
+                  <p class="food-fiber">Fiber: 5</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.yellowblissroad.com/wp-content/uploads/2021/01/Cherry-Smoothie-social.jpg"
+                      alt="Tart Cherry Vanilla Smoothie" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Tart Cherry Vanilla Smoothie</h2>
+                  <p>A creamy, velvety beverage that perfectly balances the bright, distinctive sweet-sour taste of tart cherries with the warm, smooth comfort of vanilla.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 39</p>
+                  <p class="food-protein">Protein: 32</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.evolvingtable.com/wp-content/uploads/2023/04/Pineapple-Coconut-Smoothie-14-600x800.jpg"
+                      alt="Coconut Pineapple Protein Smoothie" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Coconut Pineapple Protein Smoothie</h2>
+                  <p>A thick, creamy, and refreshing tropical drink that provides a significant protein boost, making it ideal for breakfast or a post-workout recovery snack.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 35</p>
+                  <p class="food-protein">Protein: 10</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://neighborfoodblog.com/wp-content/uploads/2014/05/orange-julius-5.jpg"
+
+
+                      alt="Orange Julius Smoothie" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Orange Julius Smoothie</h2>
+                  <p>A creamy, frothy, smoothie-like drink that is light orange in color and is often compared to the flavor of an orange creamsicle. It is typically served in a tall glass and may be garnished with an orange slice or a dollop of whipped cream.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 33</p>
+                  <p class="food-protein">Protein: 8</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+
+          <!-- Additional juices omitted for brevity -->
+      </div>
+
+      <!-- ENERGY BITES Category -->
+      <h1 class="food-menu-heading"><ul>ENERGY BITES</ul></h1>
+      <div class="food-menu-container container">
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://somethingnutritiousblog.com/wp-content/uploads/2025/03/FFF8543C-2EDB-40D8-B8C2-6C45E32C0EBE-scaled.jpeg"
+                      alt="Apricot cashew energy bites" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Apricot cashew energy bites</h2>
+                  <p> Small, no-bake snacks made primarily from dried apricots and cashews, often combined with dates, coconut, and other ingredients.</p>
+                  <p class="food-price">Price: ?390</p>
+                  <p class="food-carbs">Carbs: 20</p>
+                  <p class="food-protein">Protein: 5</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN_Lw7F6f9akn2Y3mRO_5dOTt9F2DNiyFhNJhA2ocrnMJirv10LBNfkLNNTN4l6M8al98&usqp=CAU"
+
+
+                      alt="Protein-Packed Chocolate Bites" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Protein-Packed Chocolate Bites</h2>
+                  <p>Bite-sized energy snacks that offer the rich, indulgent taste of chocolate while providing a substantial boost of protein and fiber.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 22</p>
+                  <p class="food-protein">Protein: 8</p>
+                  <p class="food-fiber">Fiber: 3</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.realfoodwithjessica.com/wp-content/uploads/2020/03/PaleoVeganLemonPoppySeedBites3.jpg"
+
+
+                      alt="Lemon Poppy Seed Bites" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Lemon Poppy Seed Bites</h2>
+                  <p>small, round energy or dessert balls that are pale yellow or off-white in color, speckled throughout with tiny, dark gray or black poppy seeds.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 17</p>
+                  <p class="food-protein">Protein: 4</p>
+                  <p class="food-fiber">Fiber: 5</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://images.archanaskitchen.com/images/recipes/snack-recipes/homemade-energy-bar-recipes/Date_and_nut_energy_bites_1760131452.jpg"
+
+
+                      alt="Date And Nut Energy Bites" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Date And Nut Energy Bites</h2>
+                  <p>Bite-sized, typically spherical or disc-shaped snacks with a rich, brown color and a textured appearance from the visible pieces of chopped nuts and possibly seeds or coconut.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 33</p>
+                  <p class="food-protein">Protein: 8</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://code2cook.com/wp-content/uploads/2020/07/dry-fruits-laddu-with-dates.jpg"
+
+
+                      alt="Dry Fruit Laddu" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Dry Fruit Laddu</h2>
+                  <p>Spherical Indian sweets made from a blend of nuts and dried fruits, bound together by natural sweeteners like dates or jaggery, sometimes with the addition of ghee or seeds.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 23</p>
+                  <p class="food-protein">Protein: 7</p>
+                  <p class="food-fiber">Fiber: 6</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://m.media-amazon.com/images/I/51zTPIJhN7L.AC_UF894,1000_QL80.jpg"
+
+
+                      alt="Sesame seeds laddu" />
+              </div>
+
+              <div class="food-description">
+                  <h2 class="food-titile">Sesame seeds laddu</h2>
+                  <p>Typically nutty, sweet, and have a slightly grainy texture, appearing as small, golden-brown balls.</p>
+                  <p class="food-price">Price: ?270</p>
+                  <p class="food-carbs">Carbs: 33</p>
+                  <p class="food-protein">Protein: 8</p>
+                  <p class="food-fiber">Fiber: 4</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+
+          <!-- Additional juices omitted for brevity -->
+      </div>
+
+      <!-- Nuts Category -->
+      <h1 class="food-menu-heading"><ul>DRY FRUITS & SEEDS</ul></h1>
+      <div class="food-menu-container container">
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUSiys8S6g9fJ9B8zbRv2pC1P1n7nbMPh2yQ&s"
+                      alt="Mixed Nuts" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Mixed Nuts (small bowl)</h2>
+                  <p>Images typically show a close-up, top-down view of a variety of nuts with different shapes and colors, arranged in a small bowl against a simple background, like a white or wooden surface.</p>
+                  <p class="food-price">Price: ₹390</p>
+                  <p class="food-carbs">Carbs: 8</p>
+                  <p class="food-protein">Protein: 6</p>
+                  <p class="food-fiber">Fiber: 2</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://en.pimg.jp/084/076/956/1/84076956.jpg" alt="Pistachios" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Pistachios</h2>
+                  <p>They offer a crunchy texture and a rich, nutty flavor, and are a good source of healthy fats, fiber, vitamins, and antioxidants. They can be eaten as a snack or used in various recipes.</p>
+                  <p class="food-price">Price: ₹320</p>
+                  <p class="food-carbs">Carbs: 3</p>
+                  <p class="food-protein">Protein: 4</p>
+                  <p class="food-fiber">Fiber: 1</p>
+                  <br>
+                  <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://experiencelife.lifetime.life/wp-content/uploads/2021/08/neff-pumpkin-seeds.jpg ">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Pumpkin Seeds</h2>
+                  <p>
+                 flat, oval, and green with a chewy, nutty flavor..</p>
+                  <p class="food-price">Price: &#8377; 300</p>
+                                        <p class="food-carbs">Carbs: &#8377;5>
+                      <p class="food-protein">Protein: &#8377;4>
+                        <p class="food-fiber">fiber: &#8377;2>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://4.imimg.com/data4/GK/MF/MY-19135473/california-almonds-250x250.jpg">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Almonds</h2>
+                  <p>
+  The almond fruit is classed botanically as a drupe, with a pubescent exocarp (skin), a fleshy but thin mesocarp (hull), and a distinct hardened endocarp (she.ll).</p>
+                  <p class="food-price">Price: &#8377; 360</p>
+                                        <p class="food-carbs">Carbs: &#8377;2>
+                      <p class="food-protein">Protein: &#8377;6>
+                        <p class="food-fiber">fiber: &#8377;3>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <!-- HEALTHY DESSERTS Category -->
+      <h1 class="food-menu-heading"><ul>HEALTHY DESSERTS</ul></h1>
+      <div class="food-menu-container container">
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://butterandbliss.net/wp-content/uploads/2021/02/Almond-Cookies_ButterandBliss-4-of-8.jpg"
+                      alt="Almond flour cookies" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Almond flour cookies</h2>
+                  <p>
+                 Often golden brown, with a slightly crispy exterior and a tender, sometimes chewy, interior, made primarily from ground almonds, butter, and sugar</p>
+                  <p class="food-price">Price: &#8377; 250</p>
+                                        <p class="food-carbs">Carbs: &#8377;12>
+                      <p class="food-protein">Protein: &#8377;8>
+                        <p class="food-fiber">fiber: &#8377;3>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.texanerin.com/content/uploads/2022/02/protein-brownies-picture-1200.jpg "
+                      alt="Protein Brownie (Almond & Cocoa)" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Protein Brownie (Almond & Cocoa)</h2>
+                  <p>
+                 A rich, fudgy, and high-protein guilt-free treat designed for healthy indulgence. It combines the classic, decadent flavor of premium cocoa with the satisfying crunch of real almonds, offering a perfect balance of taste and nutrition.</p>
+                  <p class="food-price">Price: &#8377; 250</p>
+                                        <p class="food-carbs">Carbs: &#8377;18>
+                      <p class="food-protein">Protein: &#8377;12>
+                        <p class="food-fiber">fiber: &#8377;5>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://i.cdn.newsbytesapp.com/images/l41220240517115903.jpeg"
+                      alt="Coconut Yogurt Delight" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Coconut Yogurt Delight</h2>
+                  <p>
+                 A plant-based yogurt alternative, often appearing in images and descriptions featuring creamy white yogurt topped with fresh fruit, granola, or nuts.</p>
+                  <p class="food-price">Price: &#8377; 250</p>
+                                        <p class="food-carbs">Carbs: &#8377;10>
+                      <p class="food-protein">Protein: &#8377;5>
+                        <p class="food-fiber">fiber: &#8377;3>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.duncanhines.com/sites/g/files/qyyrlu736/files/uploadedImages/img_9756_19677.jpg "
+                      alt="Carrot Walnut Bites" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Carrot Walnut Bites</h2>
+                  <p>
+                 A moist, flavorful, and often no-bake, bite-sized snack or dessert that emulates the classic taste of carrot cake.</p>
+                  <p class="food-price">Price: &#8377; 250</p>
+                                        <p class="food-carbs">Carbs: &#8377;21>
+                      <p class="food-protein">Protein: &#8377;5>
+                        <p class="food-fiber">fiber: &#8377;4>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+
+          <!-- Additional nuts omitted for brevity -->
+      </div>
+      <h1 class="food-menu-heading"><ul>MEAL BOXES</ul></h1>
+      <div class="food-menu-container container">
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2017/04/oats-khichdi-recipe-4a.jpg ">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Oats + Veg + Moong</h2>
+                  <p>
+                 A nutritious and fiber-rich meal that typically replaces rice with oats for a healthier, often lighter, version of traditional Indian dishes like khichdi or cheela..</p>
+                  <p class="food-price">Price: &#8377; 250</p>
+                                        <p class="food-carbs">Carbs: &#8377;28>
+                      <p class="food-protein">Protein: &#8377;12>
+                        <p class="food-fiber">fiber: &#8377;7>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://static.toiimg.com/photo/54190359.cms">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Fish + Saute Veg</h2>
+                  <p>
+                 A plate of fish with sautéed vegetables typically features a piece of cooked fish (like grilled, baked, or pan-fried salmon, cod, or other white fish) served alongside a mix of colorful, tender-crisp vegetables such as asparagus, broccoli, carrots, bell peppers, or green beans..</p>
+                  <p class="food-price">Price: &#8377; 400</p>
+                                        <p class="food-carbs">Carbs: &#8377;8>
+                      <p class="food-protein">Protein: &#8377;30>
+  <p class="food-fiber">fiber: &#8377;2>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://simple-veganista.com/wp-content/uploads/2013/01/best-vegan-quinoa-salad-1.jpg">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Quinoa Bowl + Veg + Beans</h2>
+                  <p>
+                 A customizable and healthy meal, often featuring a base of cooked quinoa topped with ingredients like chickpeas or black beans, roasted or fresh vegetables such as broccoli, sweet potatoes, or bell peppers, and a dressing like a lime-hummus or peanut dressing.</p>
+                  <p class="food-price">Price: &#8377; 180</p>
+                                        <p class="food-carbs">Carbs: &#8377;35>
+                      <p class="food-protein">Protein: &#8377;14>
+                        <p class="food-fiber">fiber: &#8377;6>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+           <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://www.wellplated.com/wp-content/uploads/2021/05/Best-Grilled-Chicken-Breast.jpg" alt="" />
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Grilled Chicken</h2>
+                  <p>
+                     Chicken cooked over direct heat, often with seasonings or a marinade, resulting in a smoky flavor, a slightly charred exterior, and a juicy, tender inside
+                  </p>
+                  <p class="food-price">Price: &#8377; 280</p>
+                                        <p class="food-carbs">Carbs: &#8377;0>
+                      <p class="food-protein">Protein: &#8377;27>
+                        <p class="food-fiber">fiber: &#8377;0>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+  <br>
+
+
+          <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://thumbs.dreamstime.com/b/nutritious-lunchbox-featuring-avocado-toast-boiled-egg-fresh-fruits-healthy-lunchbox-avocado-toast-boiled-egg-395204005.jpg">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Egg Meal Box</h2>
+                  <p>
+                 An "Egg Meal Box" containing two eggs and vegetables typically features a balanced and nutritious meal for lunch or a quick dinner. The eggs provide a healthy source of protein, while the vegetables add essential vitamins, fiber, and color..</p>
+                  <p class="food-price">Price: &#8377; 160</p>
+                                        <p class="food-carbs">Carbs: &#8377;6>
+                      <p class="food-protein">Protein: &#8377;14>
+                        <p class="food-fiber">fiber: &#8377;2>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+  <div class="food-menu-item">
+              <div class="food-img">
+                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3XJqtvbdaNNAk3hGFMfBAcLsjnnBKmjBRqHMeOkVNYrI6pQBbYmdMHKdBW8ejxxezUh0&usqp=CAU">
+              </div>
+              <div class="food-description">
+                  <h2 class="food-titile">Paneer Rice Bowl</h2>
+                  <p>
+                  Images often show a colorful and texturally rich dish with golden-brown paneer cubes, fluffy rice, and a variety of mixed vegetables like bell peppers, onions, and herbs, sometimes enhanced with a creamy sauce..</p>
+                  <p class="food-price">Price: &#8377; 150</p>
+                                        <p class="food-carbs">Carbs: &#8377;40>
+                      <p class="food-protein">Protein: &#8377;16>
+                        <p class="food-fiber">fiber: &#8377;3>
+                          <br>
+                          <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+          </div>
+          </div>
+         </div>
+  </section>
+  <section id="how-to-order">
+      <h2 class="order-heading">How To Order 🚀</h2>
+      <div class="order-container container">
+          <div class="step-box">
+              <i class="fas fa-search-location"></i>
+              <h3>1. Choose Location</h3>
+              <p>Select your delivery address to see the available menu.</p>
+          </div>
+          <div class="step-box">
+              <i class="fas fa-utensils"></i>
+              <h3>2. Select Food</h3>
+              <p>Browse the menu, select your favorite items, and click "Add to Cart."</p>
+          </div>
+          <div class="step-box">
+              <i class="fas fa-credit-card"></i>
+              <h3>3. Pay Securely</h3>
+              <p>Review your cart, proceed to payment, and complete your order.</p>
+          </div>
+          <div class="step-box">
+              <i class="fas fa-motorcycle"></i>
+              <h3>4. Quick Delivery</h3>
+              <p>Sit back and relax! Your delicious meal will be delivered shortly.</p>
+          </div>
+      </div>
+  </section>
+
+  <section id="testimonials">
+      <h2 class="testimonial-title">What Our Customers Say</h2>
+      <div class="testimonial-container container">
+          <div class="testimonial-box">
+              <div class="customer-detail">
+                  <div class="customer-photo">
+                      <img src="https://i.postimg.cc/5Nrw360Y/male-photo1.jpg" alt="" />
+                      <p class="customer-name">Abhi</p>
+                  </div>
+              </div>
+              <div class="star-rating">
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+              </div>
+              <p class="testimonial-text">
+                  "Healthy Bite is a refreshing initiative! The message is simple yet powerful—‘Eat Right, Feel Bright.’ It reminds us how important it is to choose nutritious food every day. I love how it promotes wellness without being preachy. Great job!"
+              </p>
+          </div>
+          <div class="testimonial-box">
+              <div class="customer-detail">
+                  <div class="customer-photo">
+                      <img src="https://i.postimg.cc/sxd2xCD2/female-photo1.jpg" alt="" />
+                      <p class="customer-name">Keerthi</p>
+                  </div>
+              </div>
+              <div class="star-rating">
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+              </div>
+              <p class="testimonial-text">
+                  "I saw the Healthy Bite poster at college and it totally caught my eye! It’s colorful, simple, and makes you think twice before grabbing junk food. Love the vibe—makes healthy eating feel cool!"
+              </p>
+          </div>
+          <div class="testimonial-box">
+              <div class="customer-detail">
+                  <div class="customer-photo">
+                      <img src="https://i.postimg.cc/fy90qvkV/male-photo3.jpg" alt="" />
+                      <p class="customer-name">Siddhu</p>
+                  </div>
+              </div>
+              <div class="star-rating">
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+                  <span class="fa fa-star checked"></span>
+              </div>
+              <p class="testimonial-text">
+                  "I appreciate how Healthy Bite encourages healthy eating habits. I’ve started using the slogan with my kids—‘Eat Right, Feel Bright!’ It’s catchy and helps them think twice before reaching for junk food."
+              </p>
+          </div>
+      </div>
+  </section>
+  <section id="contact">
+      <div class="contact-container container">
+          <div class="contact-img">
+              <img src="https://i.postimg.cc/1XvYM67V/restraunt2.jpg" alt="" />
+          </div>
+
+          <div class="form-container">
+              <h2>Contact Us</h2>
+              <input type="text" placeholder="Your Name" />
+              <input type="email" placeholder="E-Mail" />
+              <textarea cols="30" rows="6" placeholder="Type Your Message"></textarea>
+              <a href="#" class="btn btn-primary">Submit</a>
+          </div>
+      </div>
+  </section>
+  <footer id="footer">
+      <h2>Restraunt &copy; all rights reserved</h2>
+  </footer>
+  <script src="script.js" defer></script>
+</body>
+</html>
