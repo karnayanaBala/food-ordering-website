@@ -17,8 +17,8 @@ This is a responsive food ordering website built using HTML, CSS, and JavaScript
 
 ▶️ How to Run
 
-1. Download or clone the repository
-2. Open "index.html" in your browser
+1. Open the project folder
+2. Run "index.html" in your browser
 
 👤 Author
 
